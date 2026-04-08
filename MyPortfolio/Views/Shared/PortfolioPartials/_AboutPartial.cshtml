@@ -1,0 +1,16 @@
+@model MyPortfolio.ViewModels.HomePageViewModel
+
+<section id="about" class="container">
+    <h2 class="section-title">Hakkımda</h2>
+    <div class="about-section">
+        <div class="about-visual">
+            <img src="@(string.IsNullOrWhiteSpace(Model.Profile?.AboutImageText) ? "/images/profile.jpg" : Model.Profile.AboutImageText)"
+                 alt="@(Model.Profile?.FullName ?? "Profil Fotoğrafı")"
+                 class="profile-photo" />
+        </div>
+        <div class="about-text">
+            <p>@(Model.Profile?.AboutSchool ?? "Merhaba! Ben dijital İstanbul Nişantaşı Üniversitesinde Uçak Bakım Onarım okuyorum.")</p>
+            <p>@(Model.Profile?.AboutDescription ?? "Uzay temalı bu portfolyo, tasarım anlayışımın bir yansımasıdır. Karmaşadan uzak, sade ve işlevsel.")</p>
+        </div>
+    </div>
+</section>

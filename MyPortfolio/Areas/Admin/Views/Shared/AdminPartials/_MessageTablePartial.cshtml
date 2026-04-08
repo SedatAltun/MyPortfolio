@@ -1,0 +1,39 @@
+@model IEnumerable<MyPortfolio.Models.Message>
+<section class="admin-section-box">
+    <h3 class="admin-section-title">Mesajlar</h3>
+    <div class="table-wrap">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Gönderen</th>
+                    <th>Email</th>
+                    <th>Konu</th>
+                    <th>Tarih</th>
+                    <th>Durum</th>
+                    <th>İşlem</th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.MessageId</td>
+                    <td>@item.Name</td>
+                    <td><a href="mailto:@item.Email" style="color:#cdeffd;">@item.Email</a></td>
+                    <td>@item.Subject</td>
+                    <td>@item.SendDate.ToString("dd.MM.yyyy HH:mm")</td>
+                    <td><span class="message-status @(item.IsRead ? "read" : "new")">@(item.IsRead ? "Okundu" : "Yeni")</span></td>
+                    <td>
+                        <div style="display:flex;flex-wrap:wrap;gap:.5rem;">
+                            <a asp-action="MessageDetail" asp-route-id="@item.MessageId" class="admin-btn small">Detay</a>
+                            <a asp-action="ToggleMessageRead" asp-route-id="@item.MessageId" class="admin-btn small" style="background:#e2e8f0;color:#0f172a;">@(item.IsRead ? "Yeni Yap" : "Okundu Yap")</a>
+                            <a asp-action="DeleteMessage" asp-route-id="@item.MessageId" class="admin-btn danger small" data-confirm="Bu mesajı silmek istediğine emin misin?">Sil</a>
+                        </div>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</section>

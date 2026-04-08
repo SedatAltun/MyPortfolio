@@ -1,0 +1,9 @@
+@model MyPortfolio.Areas.Admin.ViewModels.AdminHomeViewModel
+@{ ViewData["Title"] = "Admin"; }
+<div class="overlay"></div>
+<div class="vignette"></div>
+<partial name="~/Areas/Admin/Views/Shared/AdminPartials/_SidebarPartial.cshtml" />
+<main class="flex-1 overflow-y-auto relative scroll-smooth p-4 md:p-8">
+<partial name="~/Areas/Admin/Views/Shared/AdminPartials/_HeaderPartial.cshtml" />
+<partial name="~/Areas/Admin/Views/Shared/AdminPartials/_SkillCrudPartial.cshtml" model="Model" />
+</main>

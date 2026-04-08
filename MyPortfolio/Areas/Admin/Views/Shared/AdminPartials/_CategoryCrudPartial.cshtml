@@ -1,0 +1,35 @@
+@model MyPortfolio.Areas.Admin.ViewModels.AdminHomeViewModel
+<section class="admin-section-box">
+    <h3 class="admin-section-title">Kategori Ekle</h3>
+    <form asp-action="CreateCategory" method="post" class="admin-form-grid compact">
+        @Html.AntiForgeryToken()
+        <div><label>Ad</label><input name="Name" /></div>
+        <div><label>Slug</label><input name="Slug" /></div>
+        <div><label>Aktif</label><select name="IsActive"><option value="true">Evet</option><option value="false">Hayır</option></select></div>
+        <div><button type="submit" class="admin-btn">Ekle</button></div>
+    </form>
+</section>
+<section class="admin-section-box mt-6">
+    <h3 class="admin-section-title">Kategoriler</h3>
+    <div class="table-wrap">
+        <table class="admin-table"><thead><tr><th>ID</th><th>Ad</th><th>Slug</th><th>Durum</th><th>İşlem</th></tr></thead><tbody>
+        @foreach (var item in Model.Categories)
+        {
+            <tr>
+                <td>@item.CategoryId</td><td>@item.Name</td><td>@item.Slug</td><td>@(item.IsActive ? "Aktif" : "Pasif")</td>
+                <td>
+                    <form asp-action="UpdateCategory" method="post" class="inline-form">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="CategoryId" value="@item.CategoryId" />
+                        <input type="text" name="Name" value="@item.Name" />
+                        <input type="text" name="Slug" value="@item.Slug" />
+                        <select name="IsActive"><option value="true" selected="@(item.IsActive ? "selected" : null)">Aktif</option><option value="false" selected="@(!item.IsActive ? "selected" : null)">Pasif</option></select>
+                        <button type="submit" class="admin-btn small">Güncelle</button>
+                        <a asp-action="DeleteCategory" asp-route-id="@item.CategoryId" class="admin-btn danger small">Sil</a>
+                    </form>
+                </td>
+            </tr>
+        }
+        </tbody></table>
+    </div>
+</section>

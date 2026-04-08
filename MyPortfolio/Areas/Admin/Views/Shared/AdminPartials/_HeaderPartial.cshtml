@@ -1,0 +1,27 @@
+<header class="flex justify-between items-center mb-10 bg-glass backdrop-blur-md p-5 rounded-2xl border border-borderglass sticky top-0 z-40 shadow-lg">
+    <div>
+        <h2 class="text-2xl text-white font-light">Hoşgeldin, <span class="font-bold text-accent">@ViewBag.AdminName</span></h2>
+        <p class="text-xs text-slate-400 mt-1">Sistem Durumu: <span class="text-green-400">Online</span></p>
+    </div>
+    <div class="flex items-center gap-4">
+        <div class="relative">
+            <button id="profile-btn" onclick="toggleProfileMenu()" class="flex items-center gap-3 focus:outline-none group">
+                <div class="text-right hidden sm:block"><p class="text-sm font-medium text-white group-hover:text-accent transition-colors">Admin</p></div>
+                <div class="size-11 rounded-full bg-gradient-to-tr from-slate-800 to-accent p-[2px] shadow-[0_0_15px_rgba(79,195,247,0.5)] group-hover:scale-105 transition-transform duration-300">
+                    <div class="w-full h-full rounded-full bg-black/40 flex items-center justify-center backdrop-blur-sm">
+                        <span class="material-symbols-outlined text-white text-2xl">person</span>
+                    </div>
+                </div>
+            </button>
+            <div id="profile-dropdown" class="dropdown-hidden absolute right-0 mt-3 w-48 bg-black/95 border border-borderglass rounded-xl shadow-2xl py-2 z-50 backdrop-blur-xl">
+                <div class="px-4 py-3 border-b border-borderglass">
+                    <p class="text-sm text-white font-semibold">@ViewBag.AdminName</p>
+                    <p class="text-xs text-slate-500">Yönetici Hesabı</p>
+                </div>
+                <a asp-action="Logout" asp-controller="Admin" asp-area="Admin" class="block w-full text-left px-4 py-3 text-sm text-red-400 hover:bg-red-900/20 hover:text-red-300 transition-colors flex items-center gap-2">
+                    <span class="material-symbols-outlined text-lg">logout</span> Güvenli Çıkış
+                </a>
+            </div>
+        </div>
+    </div>
+</header>

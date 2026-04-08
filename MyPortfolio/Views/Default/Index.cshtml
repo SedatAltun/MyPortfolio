@@ -1,0 +1,12 @@
+@model MyPortfolio.ViewModels.HomePageViewModel
+@{
+    ViewData["Title"] = "Ana Sayfa";
+}
+<partial name="~/Views/Shared/PortfolioPartials/_BackgroundPartial.cshtml" />
+@await Component.InvokeAsync("_Navbar")
+<partial name="~/Views/Shared/PortfolioPartials/_HeroPartial.cshtml" model="Model" />
+<partial name="~/Views/Shared/PortfolioPartials/_AboutPartial.cshtml" model="Model" />
+<partial name="~/Views/Shared/PortfolioPartials/_SkillsPartial.cshtml" model="Model" />
+<partial name="~/Views/Shared/PortfolioPartials/_ProjectsPartial.cshtml" model="Model" />
+<partial name="~/Views/Shared/PortfolioPartials/_ContactPartial.cshtml" model="Model" />
+@await Component.InvokeAsync("_Footer")

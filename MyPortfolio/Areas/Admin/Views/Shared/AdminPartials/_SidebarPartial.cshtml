@@ -1,0 +1,14 @@
+<aside class="w-20 md:w-64 bg-black/70 backdrop-blur-2xl border-r border-borderglass flex flex-col z-50 shadow-[5px_0_30px_rgba(0,0,0,0.5)] transition-all duration-300">
+    <div class="h-24 flex items-center justify-center md:justify-start md:px-8 border-b border-borderglass">
+        <span class="material-symbols-outlined text-4xl text-accent animate-pulse">public</span>
+        <h1 class="hidden md:block ml-3 font-bold text-xl text-white tracking-[0.25em]">ADMIN</h1>
+    </div>
+    <nav class="flex-1 py-8 px-4 space-y-3">
+        <a asp-action="Dashboard" asp-controller="Admin" asp-area="Admin" class="admin-nav-link @(ViewBag.ActiveAction == "Dashboard" ? "active" : "")"><span class="material-symbols-outlined">dashboard</span><span class="hidden md:block font-medium">Panel</span></a>
+        <a asp-action="Profile" asp-controller="Admin" asp-area="Admin" class="admin-nav-link @(ViewBag.ActiveAction == "Profile" ? "active" : "")"><span class="material-symbols-outlined">person_edit</span><span class="hidden md:block font-medium">Hakkımda</span></a>
+        <a asp-action="Skills" asp-controller="Admin" asp-area="Admin" class="admin-nav-link @(ViewBag.ActiveAction == "Skills" ? "active" : "")"><span class="material-symbols-outlined">stars</span><span class="hidden md:block font-medium">Yetenekler</span></a>
+        <a asp-action="Categories" asp-controller="Admin" asp-area="Admin" class="admin-nav-link @(ViewBag.ActiveAction == "Categories" ? "active" : "")"><span class="material-symbols-outlined">category</span><span class="hidden md:block font-medium">Kategoriler</span></a>
+        <a asp-action="Projects" asp-controller="Admin" asp-area="Admin" class="admin-nav-link @(ViewBag.ActiveAction == "Projects" ? "active" : "")"><span class="material-symbols-outlined">rocket_launch</span><span class="hidden md:block font-medium">Projeler</span></a>
+        <a asp-action="Messages" asp-controller="Admin" asp-area="Admin" class="admin-nav-link @(ViewBag.ActiveAction == "Messages" ? "active" : "")"><span class="material-symbols-outlined">mail</span><span class="hidden md:block font-medium">Mesajlar</span></a>
+    </nav>
+</aside>

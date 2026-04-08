@@ -1,0 +1,48 @@
+@model MyPortfolio.Areas.Admin.ViewModels.AdminHomeViewModel
+<section class="admin-section-box">
+    <h3 class="admin-section-title">Proje Ekle</h3>
+    <form asp-action="CreateProject" method="post" class="admin-form-grid">
+        @Html.AntiForgeryToken()
+        <div><label>Başlık</label><input name="Title" /></div>
+        <div><label>Kart Etiketi</label><input name="CardLabel" /></div>
+        <div class="full"><label>Açıklama</label><textarea name="Description"></textarea></div>
+        <div><label>Görsel Url</label><input name="ImageUrl" /></div>
+        <div><label>Proje Url</label><input name="ProjectUrl" /></div>
+        <div><label>Kategori</label><select name="CategoryId" asp-items="ViewBag.CategoryList"></select></div>
+        <div><label>Aktif</label><select name="IsActive"><option value="true">Evet</option><option value="false">Hayır</option></select></div>
+        <div class="full"><button type="submit" class="admin-btn">Ekle</button></div>
+    </form>
+</section>
+<section class="admin-section-box mt-6">
+    <h3 class="admin-section-title">Projeler</h3>
+    <div class="table-wrap">
+        <table class="admin-table"><thead><tr><th>ID</th><th>Başlık</th><th>Kategori</th><th>Etiket</th><th>Durum</th><th>İşlem</th></tr></thead><tbody>
+        @foreach (var item in Model.Projects)
+        {
+            <tr>
+                <td>@item.ProjectId</td><td>@item.Title</td><td>@item.Category?.Name</td><td>@item.CardLabel</td><td>@(item.IsActive ? "Aktif" : "Pasif")</td>
+                <td>
+                    <form asp-action="UpdateProject" method="post" class="project-update-form">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="ProjectId" value="@item.ProjectId" />
+                        <input type="text" name="Title" value="@item.Title" />
+                        <input type="text" name="CardLabel" value="@item.CardLabel" />
+                        <input type="text" name="Description" value="@item.Description" />
+                        <input type="text" name="ImageUrl" value="@item.ImageUrl" />
+                        <input type="text" name="ProjectUrl" value="@item.ProjectUrl" />
+                        <select name="CategoryId">
+                            @foreach (var cat in Model.Categories)
+                            {
+                                <option value="@cat.CategoryId" selected="@(cat.CategoryId == item.CategoryId ? "selected" : null)">@cat.Name</option>
+                            }
+                        </select>
+                        <select name="IsActive"><option value="true" selected="@(item.IsActive ? "selected" : null)">Aktif</option><option value="false" selected="@(!item.IsActive ? "selected" : null)">Pasif</option></select>
+                        <button type="submit" class="admin-btn small">Güncelle</button>
+                        <a asp-action="DeleteProject" asp-route-id="@item.ProjectId" class="admin-btn danger small">Sil</a>
+                    </form>
+                </td>
+            </tr>
+        }
+        </tbody></table>
+    </div>
+</section>

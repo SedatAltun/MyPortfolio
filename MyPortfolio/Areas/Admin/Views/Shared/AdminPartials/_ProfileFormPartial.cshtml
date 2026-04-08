@@ -1,0 +1,17 @@
+@model MyPortfolio.Models.Profile
+<form asp-action="UpdateProfile" method="post" class="admin-form-grid">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="ProfileId" />
+    <div><label>Ad Soyad</label><input asp-for="FullName" /></div>
+    <div><label>Başlık</label><input asp-for="Title" /></div>
+    <div class="full"><label>Hero Alt Başlık</label><input asp-for="HeroSubtitle" /></div>
+    <div class="full"><label>Okul / Tanım</label><input asp-for="AboutSchool" /></div>
+    <div class="full"><label>Hakkımda Açıklama</label><textarea asp-for="AboutDescription"></textarea></div>
+    <div><label>Görsel Yazısı</label><input asp-for="AboutImageText" /></div>
+    <div><label>E-posta</label><input asp-for="Email" /></div>
+    <div><label>Instagram</label><input asp-for="InstagramUrl" /></div>
+    <div><label>LinkedIn</label><input asp-for="LinkedInUrl" /></div>
+    <div><label>Konum</label><input asp-for="Location" /></div>
+    <div class="full"><label>Footer Yazısı</label><input asp-for="FooterText" /></div>
+    <div class="full"><button type="submit" class="admin-btn">Kaydet</button></div>
+</form>

@@ -1,0 +1,28 @@
+@model IEnumerable<MyPortfolio.Models.Message>
+<section>
+    <div class="flex items-center justify-between mb-5">
+        <h3 class="text-sm uppercase tracking-widest text-slate-400 font-semibold border-l-4 border-pink-500 pl-3">Gelen Mesajlar</h3>
+        <a asp-action="Messages" asp-controller="Admin" asp-area="Admin" class="text-accent text-xs hover:text-white hover:underline transition-colors flex items-center gap-1">Tümünü Gör <span class="material-symbols-outlined text-sm">arrow_forward</span></a>
+    </div>
+    <div class="bg-black/60 backdrop-blur-xl border border-borderglass rounded-3xl overflow-hidden shadow-2xl">
+        <table class="w-full text-left">
+            <thead>
+                <tr class="border-b border-borderglass text-slate-500 text-xs uppercase tracking-wider bg-black/40">
+                    <th class="p-6 font-medium">Gönderen</th><th class="p-6 font-medium">Konu</th><th class="p-6 font-medium">Tarih</th><th class="p-6 font-medium">Durum</th><th class="p-6 font-medium text-right">İşlem</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-borderglass text-sm text-slate-300">
+                @foreach (var item in Model)
+                {
+                    <tr class="table-row-hover">
+                        <td class="p-6 font-medium text-white">@item.Name</td>
+                        <td class="p-6 text-slate-400">@item.Subject</td>
+                        <td class="p-6 text-slate-500">@item.SendDate.ToString("dd.MM.yyyy HH:mm")</td>
+                        <td class="p-6">@(item.IsRead ? "Okundu" : "Yeni")</td>
+                        <td class="p-6 text-right"><a asp-action="MessageDetail" asp-route-id="@item.MessageId" class="text-accent mr-3">Detay</a><a asp-action="DeleteMessage" asp-route-id="@item.MessageId" class="text-red-400">Sil</a></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

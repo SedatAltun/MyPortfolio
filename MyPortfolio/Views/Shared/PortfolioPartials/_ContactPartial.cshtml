@@ -1,0 +1,65 @@
+@model MyPortfolio.ViewModels.HomePageViewModel
+<section id="contact" class="container">
+    <h2 class="section-title">İletişim</h2>
+    <div class="contact-wrapper">
+        <div class="contact-info">
+            <h3>İletişime Geçin</h3>
+            <p>Projeleriniz, iş birlikleri veya sadece merhaba demek için bana aşağıdaki kanallardan ulaşabilirsiniz.</p>
+
+            <div class="info-item">
+                <div class="info-icon"><i class="fas fa-envelope"></i></div>
+                <div class="info-content">
+                    <span>Email</span>
+                    <h4><a href="mailto:@(Model.Profile?.Email ?? "sedatal0244@gmail.com")">@(Model.Profile?.Email ?? "sedatal0244@gmail.com")</a></h4>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-icon"><i class="fab fa-instagram"></i></div>
+                <div class="info-content">
+                    <span>Instagram</span>
+                    <h4><a href="@(Model.Profile?.InstagramUrl ?? "#")" target="_blank">Sedat Altun</a></h4>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-icon"><i class="fab fa-linkedin-in"></i></div>
+                <div class="info-content">
+                    <span>LinkedIn</span>
+                    <h4><a href="@(Model.Profile?.LinkedInUrl ?? "#")" target="_blank">Sedat Altun</a></h4>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-icon"><i class="fas fa-map-marker-alt"></i></div>
+                <div class="info-content">
+                    <span>Konum</span>
+                    <h4>@(Model.Profile?.Location ?? "İstanbul, Türkiye")</h4>
+                </div>
+            </div>
+        </div>
+
+        <form asp-action="SendMessage" asp-controller="Default" method="post" class="contact-form">
+            @Html.AntiForgeryToken()
+            <div style="display:flex; gap:20px;">
+                <input asp-for="ContactMessage.Name" placeholder="Adınız" required style="flex:1;" />
+                <input asp-for="ContactMessage.Email" placeholder="E-posta" required style="flex:1;" />
+            </div>
+            <input asp-for="ContactMessage.Subject" placeholder="Konu" required />
+            <textarea asp-for="ContactMessage.MessageContent" placeholder="Mesajınız..." required></textarea>
+            <button type="submit" class="btn-main">Mesajı Gönder</button>
+            @if (TempData["MessageSuccess"] != null)
+            {
+                <p style="margin-top:12px;color:#78ffb1;">@TempData["MessageSuccess"]</p>
+            }
+            @if (TempData["MessageError"] != null)
+            {
+                <p style="margin-top:12px;color:#ff8a8a;">@TempData["MessageError"]</p>
+            }
+            @if (!ViewData.ModelState.IsValid && ViewData.ModelState.ErrorCount > 0)
+            {
+                <p style="margin-top:12px;color:#ffb4b4;">Lütfen iletişim formundaki tüm alanları kontrol edin.</p>
+            }
+        </form>
+    </div>
+</section>

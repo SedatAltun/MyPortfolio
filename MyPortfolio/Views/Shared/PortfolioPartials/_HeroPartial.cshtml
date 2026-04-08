@@ -1,0 +1,11 @@
+@model MyPortfolio.ViewModels.HomePageViewModel
+<section id="home" class="hero">
+    <div class="hero-content">
+        <div class="hero-intro-box">
+            <span class="hero-kicker">Portfolyo</span>
+            <h1>Merhaba, Ben <br><span class="highlight">@(Model.Profile?.FullName ?? "Sedat Altun")</span></h1>
+        </div>
+        <p>@(Model.Profile?.HeroSubtitle ?? "Sınırların ötesinde bir dijital evren.")</p>
+        <a href="#projects" class="btn-main">Projelerimi Gör</a>
+    </div>
+</section>

@@ -1,0 +1,25 @@
+@model MyPortfolio.ViewModels.HomePageViewModel
+<section id="projects" class="container">
+    <h2 class="section-title">Projeler</h2>
+    <div class="categories">
+        <button class="active" data-filter="all">Tümü</button>
+        @foreach (var category in Model.Categories)
+        {
+            <button data-filter="@category.Slug">@category.Name</button>
+        }
+    </div>
+    <div class="project-grid">
+        @foreach (var project in Model.Projects)
+        {
+            <div class="project-card" data-category="@project.Category?.Slug">
+                <div class="card-image">@(string.IsNullOrWhiteSpace(project.CardLabel) ? "PROJE" : project.CardLabel)</div>
+                <h3>@project.Title</h3>
+                <p>@project.Description</p>
+                @if (!string.IsNullOrWhiteSpace(project.ProjectUrl))
+                {
+                    <p style="margin-top:14px;"><a href="@project.ProjectUrl" target="_blank" class="btn-main">Projeyi Aç</a></p>
+                }
+            </div>
+        }
+    </div>
+</section>

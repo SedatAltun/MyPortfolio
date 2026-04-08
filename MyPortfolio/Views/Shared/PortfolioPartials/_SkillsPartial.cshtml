@@ -1,0 +1,10 @@
+@model MyPortfolio.ViewModels.HomePageViewModel
+<section id="skills" class="container">
+    <h2 class="section-title">Yeteneklerim</h2>
+    <div class="skills-container">
+        @foreach (var skill in Model.Skills)
+        {
+            <div class="skill-bubble">@skill.Name</div>
+        }
+    </div>
+</section>

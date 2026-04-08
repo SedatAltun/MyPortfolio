@@ -1,0 +1,26 @@
+@model MyPortfolio.Models.Message
+@{ ViewData["Title"] = "Mesaj Detayı"; }
+<div class="overlay"></div>
+<div class="vignette"></div>
+<partial name="~/Areas/Admin/Views/Shared/AdminPartials/_SidebarPartial.cshtml" />
+<main class="flex-1 overflow-y-auto relative scroll-smooth p-4 md:p-8">
+    <partial name="~/Areas/Admin/Views/Shared/AdminPartials/_HeaderPartial.cshtml" />
+    <section class="admin-section-box">
+        <div style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:center;margin-bottom:1.25rem;">
+            <h3 class="admin-section-title" style="margin-bottom:0;">Mesaj Detayı</h3>
+            <div style="display:flex;gap:.6rem;flex-wrap:wrap;">
+                <a asp-action="Messages" class="admin-btn small" style="background:#e2e8f0;color:#0f172a;">Listeye Dön</a>
+                <a asp-action="ToggleMessageRead" asp-route-id="@Model.MessageId" class="admin-btn small" style="background:#e2e8f0;color:#0f172a;">@(Model.IsRead ? "Yeni Yap" : "Okundu Yap")</a>
+                <a asp-action="DeleteMessage" asp-route-id="@Model.MessageId" class="admin-btn danger small" data-confirm="Bu mesajı silmek istediğine emin misin?">Sil</a>
+            </div>
+        </div>
+        <div class="admin-detail-grid">
+            <div><strong>Ad Soyad:</strong> @Model.Name</div>
+            <div><strong>Email:</strong> <a href="mailto:@Model.Email" style="color:#cdeffd;">@Model.Email</a></div>
+            <div><strong>Konu:</strong> @Model.Subject</div>
+            <div><strong>Tarih:</strong> @Model.SendDate.ToString("dd.MM.yyyy HH:mm")</div>
+            <div><strong>Durum:</strong> @(Model.IsRead ? "Okundu" : "Yeni")</div>
+            <div class="full"><strong>Mesaj:</strong><p class="mt-3 text-slate-300" style="white-space:pre-line;">@Model.MessageContent</p></div>
+        </div>
+    </section>
+</main>

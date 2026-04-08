@@ -1,0 +1,8 @@
+@model MyPortfolio.Areas.Admin.ViewModels.AdminHomeViewModel
+<section class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-4 mb-8">
+    <div class="stat-card"><p>Yetenek</p><strong>@Model.Dashboard.SkillCount</strong></div>
+    <div class="stat-card"><p>Proje</p><strong>@Model.Dashboard.ProjectCount</strong></div>
+    <div class="stat-card"><p>Kategori</p><strong>@Model.Dashboard.CategoryCount</strong></div>
+    <div class="stat-card"><p>Mesaj</p><strong>@Model.Dashboard.MessageCount</strong></div>
+    <div class="stat-card"><p>Okunmamış</p><strong>@Model.Dashboard.UnreadMessageCount</strong></div>
+</section>
