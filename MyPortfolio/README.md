@@ -1,18 +1,40 @@
 # MyPortfolio
 
-ASP.NET Core MVC (.NET 6) ve Entity Framework Core ile hazırlanmış portfolyo projesi.
+Bu proje, ASP.NET Core MVC (.NET 6) ve Entity Framework Core kullanılarak geliştirilmiş dinamik bir portfolyo projesidir.
 
-## Özellikler
-- Kullanıcı arayüzü yeni Apple-modern tasarıma göre düzenlendi
-- HTML / CSS / JS ayrı dosyalara bölündü
-- Admin paneli için modern giriş ekranı
-- Profil, Yetenek, Kategori, Proje ve Mesaj CRUD işlemleri
-- Ana sayfa iletişim formu ile mesaj gönderme
-- Admin panelinden mesaj okuma, durum değiştirme ve silme
+## Kullanılan Teknolojiler
 
-## Giriş
-- Admin kullanıcı adı: `admin`
-- Admin şifre: `123456`
+- ASP.NET Core MVC
+- .NET 6
+- Entity Framework Core
+- MSSQL
+- HTML
+- CSS
+- JavaScript
 
-## Veritabanı
-`appsettings.json` içindeki `DefaultConnection` alanını kendi SQL Server bağlantına göre düzenleyebilirsin.
+## Proje Özellikleri
+
+- Dinamik portfolyo sayfası
+- Admin paneli
+- Hakkımda alanı yönetimi
+- Yetenek ekleme, silme, güncelleme
+- Proje ekleme, silme, güncelleme
+- Kategori yönetimi
+- İletişim formu
+- Gelen mesajları admin panelinden görüntüleme
+
+## Admin Giriş Bilgileri
+
+- Kullanıcı Adı: admin
+- Şifre: 123456
+
+## Kurulum
+
+1. Projeyi Visual Studio ile aç
+2. `appsettings.json` dosyasına MSSQL bağlantını ekle
+3. Package Manager Console aç
+4. Şu komutları çalıştır:
+
+```powershell
+Add-Migration InitialCreate
+Update-Database
